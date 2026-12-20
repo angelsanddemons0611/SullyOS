@@ -2,6 +2,10 @@
   functions = "netlify/functions"
   publish = "dist"
 
+[build.environment]
+  # 与 GitHub Actions 的部署工作流保持一致：Vite 生产构建超过 Node 默认约 2GB 的堆上限会 OOM
+  NODE_OPTIONS = "--max-old-space-size=4096"
+
 [functions]
   node_bundler = "esbuild"
 
